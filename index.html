@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="En enkel väderhemsida byggd för Laboration 1 (VG). Visar dagens väder och kommande dagar i Stockholm." />
+  <meta name="keywords" content="väder, Stockholm, prognos, JavaScript, HTML, CSS, laboration" />
+  <meta name="author" content="Student" />
+  <title>Hem · Väderkollen</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:;base64,=">
+  <meta property="og:title" content="Hem · Väderkollen" />
+  <meta property="og:description" content="En enkel väderhemsida byggd för Laboration 1 (VG)." />
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <a href="index.html" class="logo">Väderkollen</a>
+    </div>
+    <nav class="top-nav" aria-label="Huvudmeny">
+      <a href="index.html" class="nav-link">Hem</a>
+      <a href="om.html" class="nav-link">Om</a>
+      <a href="kontakt.html" class="nav-link">Kontakt</a>
+    </nav>
+
+    <button id="menuToggle"
+            class="hamburger"
+            aria-label="Öppna meny"
+            aria-controls="sideMenu"
+            aria-expanded="false">
+      <span class="bar" aria-hidden="true"></span>
+      <span class="bar" aria-hidden="true"></span>
+      <span class="bar" aria-hidden="true"></span>
+      <span class="sr-only">Meny</span>
+    </button>
+  </header>
+
+  <div class="layout">
+    <aside id="sideMenu" class="side-menu" aria-label="Sidomeny">
+      <h2 class="side-title">Kommande dagar</h2>
+      <div id="sideContent">
+        <p class="muted">Data laddas...</p>
+      </div>
+    </aside>
+
+    <main id="main" class="site-main">
+
+      <section class="hero-section">
+        <h1 class="title">Dagens väder i <span id="cityName">Stockholm</span></h1>
+        <p class="tagline">Snabb överblick av temperatur och väderkod.</p>
+        <div class="hero-actions">
+          <button id="showToday" class="btn primary" data-day="today">Idag</button>
+          <button id="showTomorrow" class="btn" data-day="tomorrow">Imorgon</button>
+        </div>
+      </section>
+
+      <section id="weather" class="card">
+        <article id="currentWeather">
+          <h2 class="card-title">Prognos</h2>
+          <div id="weatherDetails" class="weather-grid">
+            <!-- Fylls av JavaScript -->
+          </div>
+        </article>
+
+        <article class="scroll-section">
+          <h3 class="card-subtitle">Timme för timme</h3>
+          <div id="hourlyStrip" class="hourly-strip" tabindex="0" aria-label="Bläddra timvis data">
+            <!-- Fylls av JavaScript -->
+          </div>
+        </article>
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <small>&copy; 2025 Väderkollen — byggd för Laboration 1 (VG)</small>
+  </footer>
+
+  <div id="toast" role="status" aria-live="polite" aria-atomic="true" class="toast" hidden></div>
+
+  <div id="spinner" class="spinner" aria-hidden="true">
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

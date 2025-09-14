@@ -1,0 +1,298 @@
+
+/* ====== Bas & variabler ====== */
+:root {
+  --bg: #0a0a0a;
+  --panel: #121212;
+  --panel-2: #1a1a1a;
+  --text: #e6e6e6;
+  --muted: #a3a3a3;
+  --brand: #47b2ff;
+  --accent: #ffb347;
+  --danger: #ff6b6b;
+  --ok: #4ade80;
+  --shadow: #00000033;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, 'Helvetica Neue', Arial, 'Noto Sans', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
+  line-height: 1.6;
+}
+
+/* ====== Semantiska block ====== */
+.site-header, .site-footer {
+  background: var(--panel);
+  border-bottom: 1px solid #232323;
+  box-shadow: 0 4px 12px var(--shadow);
+}
+.site-footer {
+  border-top: 1px solid #232323;
+  border-bottom: none;
+  text-align: center;
+  padding: 1rem;
+}
+
+.site-header {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 1rem;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.brand .logo {
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 700;
+  letter-spacing: .3px;
+}
+
+.top-nav {
+  display: none;
+  gap: 1rem;
+}
+.top-nav .nav-link {
+  color: var(--text);
+  text-decoration: none;
+  opacity: .9;
+}
+.top-nav .nav-link:hover { opacity: 1; }
+
+.hamburger {
+  width: 44px; height: 36px;
+  gap: 5px;
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: var(--panel-2);
+  border: 1px solid #242424;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px var(--shadow);
+  cursor: pointer;
+}
+.hamburger .bar {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--text);
+  transition: transform .25s ease, opacity .25s ease;
+}
+/* Hamburgaren blir ett kryss när aria-expanded=true */
+.hamburger[aria-expanded="true"] .bar:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger[aria-expanded="true"] .bar:nth-child(2) { opacity: 0; }
+.hamburger[aria-expanded="true"] .bar:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+/* ====== Sidomeny & Main ====== */
+.side-menu {
+  background: var(--panel);
+  border: 1px solid #242424;
+  border-radius: 16px;
+  padding: 1rem;
+  box-shadow: 0 4px 14px var(--shadow);
+  transform: translateX(-104%);
+  transition: transform .25s ease;
+  position: fixed;
+  top: 64px;
+  bottom: 16px;
+  left: 16px;
+  width: min(86vw, 320px);
+  overflow-y: auto;
+}
+.side-menu.open { transform: translateX(0); }
+.side-title { margin-top: 0; margin-bottom: .5rem; }
+.muted { color: var(--muted); }
+
+.site-main {
+  min-height: 60vh;
+  background: var(--panel);
+  border: 1px solid #242424;
+  border-radius: 16px;
+  padding: 1rem;
+  box-shadow: 0 4px 14px var(--shadow);
+}
+
+/* ====== Hero ====== */
+.hero-section {
+  padding: .5rem 0 1rem;
+}
+.hero-section .title {
+  margin: 0 0 .25rem 0;
+  font-size: 1.375rem;
+}
+.hero-section .tagline { color: var(--muted); margin-top: 0; }
+.hero-section .hero-actions { display: flex; gap: .5rem; margin-top: .5rem; }
+
+/* ====== Kort ====== */
+.card {
+  background: var(--panel-2);
+  border: 1px solid #262626;
+  border-radius: 16px;
+  padding: 1rem;
+  box-shadow: 0 3px 12px var(--shadow);
+}
+.card-title { margin-top: 0; margin-bottom: .5rem; }
+.card-subtitle { margin-top: 0; color: var(--muted); }
+
+/* ====== Knapp ====== */
+.btn {
+  appearance: none;
+  border: 1px solid #2a2a2a;
+  background: #1f1f1f;
+  color: var(--text);
+  padding: .5rem .75rem;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 0 2px 8px var(--shadow);
+}
+.btn.primary { background: var(--brand); border-color: #2d8bd1; color: #0a0a0a; font-weight: 600; }
+.btn:disabled { opacity: .6; cursor: not-allowed; }
+
+/* ==== Chips-stil för väderruta ==== */
+.weather-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+}
+
+.weather-item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .35rem;
+  padding: .28rem .55rem;
+  border-radius: 9999px; /* pill */
+  background: #151515;
+  border: 1px solid #242424;
+}
+
+.weather-item .label {
+  font-size: .72rem;
+  color: var(--muted);
+}
+
+.weather-item .value {
+  font-size: .95rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Ännu tajtare på små skärmar */
+@media (max-width: 420px) {
+  .weather-item { padding: .22rem .45rem; }
+  .weather-item .label { font-size: .68rem; }
+  .weather-item .value { font-size: .88rem; }
+}
+
+/* ==== Vertikal timvis lista ==== */
+.hourly-strip {
+  display: flex;
+  flex-direction: column;
+  gap: .4rem;
+  max-height: 60vh;      /* gör listan lagom hög */
+  overflow-y: auto;      /* rulla upp/ned om många timmar */
+  padding-right: .5rem;  /* lite luft för scrollbaren */
+}
+
+.hour-card {
+  background: #161616;
+  border: 1px solid #252525;
+  border-radius: 10px;
+  padding: .4rem .6rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: .9rem;
+}
+
+/* ====== Toast ====== */
+.toast {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 20px;
+  background: #202020;
+  border: 1px solid #2a2a2a;
+  border-radius: 12px;
+  padding: .5rem .75rem;
+  box-shadow: 0 6px 18px var(--shadow);
+}
+
+/* ====== Spinner ====== */
+.spinner {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #00000066;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s ease;
+}
+.spinner.show { opacity: 1; pointer-events: all; }
+.spinner .dot {
+  width: 10px; height: 10px; margin: 6px; border-radius: 50%;
+  background: var(--brand);
+  display: inline-block;
+  animation: bounce 0.9s infinite alternate;
+}
+.spinner .dot:nth-child(2) { animation-delay: .15s; }
+.spinner .dot:nth-child(3) { animation-delay: .3s; }
+
+@keyframes bounce {
+  to { transform: translateY(-8px); }
+}
+
+/* ====== Media queries ====== */
+/* iPhone SE ≈ 375px och uppåt */
+@media (min-width: 375px) {
+  .top-nav { display: none; } /* i mobil syns topp-menyn inte; vi använder hamburgare */
+}
+
+/* Laptop ≈ 1024–1439px */
+@media (min-width: 1024px) and (max-width: 1439px) {
+  .layout {
+    grid-template-columns: 280px 1fr;
+  }
+  .side-menu {
+    position: sticky;
+    top: 80px;
+    width: auto;
+    transform: none;
+    height: auto;
+  }
+  .side-menu.open { transform: none; }
+  .top-nav { display: flex; }
+  .hamburger { display: none; }
+}
+
+/* Monitor ≥ 1440px */
+@media (min-width: 1440px) {
+  .layout {
+    grid-template-columns: 320px 1fr;
+  }
+  .side-menu {
+    position: sticky;
+    top: 80px;
+    transform: none;
+  }
+  .top-nav { display: flex; }
+  .hamburger { display: none; }
+}
+
+/* ====== Exempel på specificitet i minst två nivåer ====== */
+.hero-section .title { 
+  letter-spacing: .2px; 
+}
